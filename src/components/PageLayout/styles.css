@@ -1,0 +1,52 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 28px 36px;
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.main-container .edit-section {
+  width: 32%;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.main-container h3 {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main, #1e1b4b);
+}
+
+.main-container .table-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 960px) {
+  .main-container {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .main-container .edit-section {
+    width: 100%;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,12 @@
+.footer {
+  margin-top: auto;
+  padding: 14px 24px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border-light);
+  letter-spacing: 0.01em;
+}

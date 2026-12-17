@@ -1,0 +1,864 @@
+.calc-page {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+}
+
+/* Верхние KPI-карточки */
+.calc-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 860px) {
+  .calc-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero-card {
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-light, #d5e5e2);
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(11, 79, 86, 0.04);
+}
+
+.hero-card-accent {
+  background: var(--teal-gradient, linear-gradient(135deg, #0b4f56, #0d9488 60%, #0284c7));
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(13, 148, 136, 0.24);
+}
+
+.hero-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted, #527075);
+}
+
+.hero-card-accent .hero-label {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-value {
+  margin: 8px 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main, #0f292e);
+}
+
+.hero-card-accent .hero-value {
+  color: #ffffff;
+}
+
+.hero-value span {
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.hero-hint {
+  font-size: 12px;
+  color: var(--text-light, #7c969b);
+}
+
+.hero-card-accent .hero-hint {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Шкала соотношения тела кредита и переплаты */
+.ratio-bar {
+  width: 100%;
+  height: 6px;
+  background: #e2efed;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0 8px;
+}
+
+.ratio-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0d9488, #0284c7);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Поиск и кнопка */
+.calc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 640px) {
+  .calc-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.search-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b888d;
+  pointer-events: none;
+}
+
+.calc-search {
+  width: 100%;
+  padding: 11px 14px 11px 40px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-main, #0f292e);
+  background: #ffffff;
+  border: 1px solid var(--border-light, #d5e5e2);
+  border-radius: 12px;
+  outline: none;
+  box-shadow: 0 2px 10px rgba(11, 79, 86, 0.03);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.calc-search:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.14);
+}
+
+.calc-error {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+}
+
+/* Основная сетка */
+.calc-workspace {
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 1040px) {
+  .calc-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calc-table-card,
+.calc-panel-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light, #d5e5e2);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 6px 24px rgba(11, 79, 86, 0.04);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main, #0f292e);
+}
+
+.section-subtitle {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted, #527075);
+}
+
+.count-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d9488;
+  background: #e6f6f4;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.calc-table-card table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+}
+
+.calc-table-card th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5b797e;
+  padding: 10px 12px;
+  background: #f5faf9;
+  border-bottom: 1px solid #dcebe8;
+  white-space: nowrap;
+}
+
+.calc-table-card th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.calc-table-card th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.calc-table-card td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf4f3;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.calc-table-card tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.calc-table-card tbody tr:hover td {
+  background: #f1f9f8;
+  cursor: pointer;
+}
+
+.calc-cell-title {
+  font-weight: 600;
+  color: #0f292e;
+}
+
+.calc-cell-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.calc-cell-muted {
+  color: #5d7b80;
+}
+
+.calc-cell-accent {
+  font-weight: 700;
+  color: #0d9488;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Бейджи программ и ставок */
+.prog-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-teal {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+
+.badge-cyan {
+  color: #0369a1;
+  background: #e0f2fe;
+}
+
+.badge-emerald {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.badge-slate {
+  color: #334155;
+  background: #e2e8f0;
+}
+
+.rate-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #eef6f5;
+  color: #0b4f56;
+}
+
+/* Форма справа */
+.calc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3a575c;
+}
+
+.calc-field input,
+.calc-field select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #0f292e;
+  background: #f9fcfc;
+  border: 1px solid #c5dbd7;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.calc-field input:focus,
+.calc-field select:focus {
+  background: #ffffff;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.calc-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Акцентный блок результата в форме */
+.calc-preview-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  margin-top: 4px;
+  background: var(--teal-soft-gradient, linear-gradient(135deg, #e6f7f5, #e0f2fe));
+  border: 1px solid #b5e2dc;
+  border-radius: 12px;
+}
+
+.calc-preview-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0b4f56;
+}
+
+.calc-preview-sub {
+  font-size: 11.5px;
+  color: #496e73;
+  margin-top: 2px;
+}
+
+.calc-preview-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0d9488;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Кнопки */
+.calc-btn-primary {
+  padding: 11px 18px;
+  font-size: 14px;
+  color: #ffffff !important;
+  background: var(--teal-gradient, linear-gradient(135deg, #0b4f56, #0d9488 60%, #0284c7)) !important;
+  border: none !important;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+}
+
+.calc-btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.34);
+}
+
+.calc-btn-danger {
+  padding: 6px 10px;
+  font-size: 12.5px;
+  color: #dc2626 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.calc-btn-danger:hover {
+  background: #fef2f2 !important;
+  border-color: #fecaca !important;
+}
+
+.calc-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+.calc-page {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+}
+
+/* Верхние KPI-карточки */
+.calc-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 860px) {
+  .calc-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero-card {
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-light, #d5e5e2);
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(11, 79, 86, 0.04);
+}
+
+.hero-card-accent {
+  background: var(--teal-gradient, linear-gradient(135deg, #0b4f56, #0d9488 60%, #0284c7));
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(13, 148, 136, 0.24);
+}
+
+.hero-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted, #527075);
+}
+
+.hero-card-accent .hero-label {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-value {
+  margin: 8px 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main, #0f292e);
+}
+
+.hero-card-accent .hero-value {
+  color: #ffffff;
+}
+
+.hero-value span {
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.hero-hint {
+  font-size: 12px;
+  color: var(--text-light, #7c969b);
+}
+
+.hero-card-accent .hero-hint {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Шкала соотношения тела кредита и переплаты */
+.ratio-bar {
+  width: 100%;
+  height: 6px;
+  background: #e2efed;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0 8px;
+}
+
+.ratio-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0d9488, #0284c7);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Поиск и кнопка */
+.calc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 640px) {
+  .calc-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.search-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b888d;
+  pointer-events: none;
+}
+
+.calc-search {
+  width: 100%;
+  padding: 11px 14px 11px 40px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-main, #0f292e);
+  background: #ffffff;
+  border: 1px solid var(--border-light, #d5e5e2);
+  border-radius: 12px;
+  outline: none;
+  box-shadow: 0 2px 10px rgba(11, 79, 86, 0.03);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.calc-search:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.14);
+}
+
+.calc-error {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+}
+
+/* Основная сетка */
+.calc-workspace {
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 1040px) {
+  .calc-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.calc-table-card,
+.calc-panel-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light, #d5e5e2);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 6px 24px rgba(11, 79, 86, 0.04);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main, #0f292e);
+}
+
+.section-subtitle {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted, #527075);
+}
+
+.count-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d9488;
+  background: #e6f6f4;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.calc-table-card table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+}
+
+.calc-table-card th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5b797e;
+  padding: 10px 12px;
+  background: #f5faf9;
+  border-bottom: 1px solid #dcebe8;
+  white-space: nowrap;
+}
+
+.calc-table-card th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.calc-table-card th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.calc-table-card td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf4f3;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.calc-table-card tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.calc-table-card tbody tr:hover td {
+  background: #f1f9f8;
+  cursor: pointer;
+}
+
+.calc-cell-title {
+  font-weight: 600;
+  color: #0f292e;
+}
+
+.calc-cell-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.calc-cell-muted {
+  color: #5d7b80;
+}
+
+.calc-cell-accent {
+  font-weight: 700;
+  color: #0d9488;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Бейджи программ и ставок */
+.prog-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-teal {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+
+.badge-cyan {
+  color: #0369a1;
+  background: #e0f2fe;
+}
+
+.badge-emerald {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.badge-slate {
+  color: #334155;
+  background: #e2e8f0;
+}
+
+.rate-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #eef6f5;
+  color: #0b4f56;
+}
+
+/* Форма справа */
+.calc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3a575c;
+}
+
+.calc-field input,
+.calc-field select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #0f292e;
+  background: #f9fcfc;
+  border: 1px solid #c5dbd7;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.calc-field input:focus,
+.calc-field select:focus {
+  background: #ffffff;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.calc-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Акцентный блок результата в форме */
+.calc-preview-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  margin-top: 4px;
+  background: var(--teal-soft-gradient, linear-gradient(135deg, #e6f7f5, #e0f2fe));
+  border: 1px solid #b5e2dc;
+  border-radius: 12px;
+}
+
+.calc-preview-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0b4f56;
+}
+
+.calc-preview-sub {
+  font-size: 11.5px;
+  color: #496e73;
+  margin-top: 2px;
+}
+
+.calc-preview-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0d9488;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Кнопки */
+.calc-btn-primary {
+  padding: 11px 18px;
+  font-size: 14px;
+  color: #ffffff !important;
+  background: var(--teal-gradient, linear-gradient(135deg, #0b4f56, #0d9488 60%, #0284c7)) !important;
+  border: none !important;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+}
+
+.calc-btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.34);
+}
+
+.calc-btn-danger {
+  padding: 6px 10px;
+  font-size: 12.5px;
+  color: #e45050b7 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.calc-btn-danger:hover {
+  background: #fef2f2 !important;
+  border-color: #fecaca !important;
+}
+
+.calc-submit {
+  width: 100%;
+  margin-top: 4px;
+}
+.calc-selected-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.calc-page {
+  width: 100%;
+  flex: 1;
+}
+
+.calc-selected-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
